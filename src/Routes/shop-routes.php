@@ -1,12 +1,19 @@
 <?php
 
+use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
+use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Support\Facades\Route;
 use Webkul\ParamPOS\Http\Controllers\PaymentController;
 
-Route::group(['middleware' => ['web']], function () {
-    Route::controller(PaymentController::class)->prefix('parampos')->group(function () {
+$csrfMiddleware = array_values(array_filter([
+    VerifyCsrfToken::class,
+    ValidateCsrfToken::class,
+    PreventRequestForgery::class,
+], 'class_exists'));
 
+Route::group(['middleware' => ['web']], function () use ($csrfMiddleware) {
+    Route::controller(PaymentController::class)->prefix('parampos')->group(function () use ($csrfMiddleware) {
         /**
          * ParamPOS payment routes
          */
@@ -17,6 +24,6 @@ Route::group(['middleware' => ['web']], function () {
         Route::get('/cancel', 'failure')->name('parampos.cancel');
 
         Route::post('/callback', 'callback')->name('parampos.callback')
-            ->withoutMiddleware(VerifyCsrfToken::class);
+            ->withoutMiddleware($csrfMiddleware);
     });
 });
