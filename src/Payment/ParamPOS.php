@@ -128,6 +128,9 @@ class ParamPOS extends Payment
      */
     public function hasValidCredentials(): bool
     {
-        return ! empty($this->getClientCode()) && ! empty($this->getClientUsername()) && ! empty($this->getClientPassword() && ! empty($this->getGuid()));
+        return ! empty($this->getClientCode())
+            && ! empty($this->getClientUsername())
+            && ! empty($this->getClientPassword())
+            && ! empty($this->getGuid());
     }
 }
