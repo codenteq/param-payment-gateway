@@ -363,6 +363,8 @@ XML;
      */
     protected function savePaymentOrderId(int $orderId, string $paymentOrderId): void
     {
-        OrderPayment::where('order_id', $orderId)->update(['additional' => $paymentOrderId]);
+        OrderPayment::where('order_id', $orderId)->update([
+            'additional' => json_encode(['order_id' => $paymentOrderId]),
+        ]);
     }
 }
